@@ -5,7 +5,7 @@
  * não se repetem aqui. As relações e os estudos aparecem em seções próprias.
  */
 
-import { referenciaCurta } from './dados.js?v=20261126-1';
+import { referenciaCurta } from './dados.js?v=20261201-1';
 
 function criar(tag, className, texto) {
   const el = document.createElement(tag);
