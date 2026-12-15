@@ -1026,11 +1026,6 @@
 
 /* ---------- Descrição expansível ---------- */
 
-/* Botão exclusivo do celular */
-.dialogo-ficha .ficha__expandir {
-  display: none;
-}
-
 /* Esconde completamente o modal quando está fechado */
 .dialogo-ficha:not([open]) {
   display: none !important;
@@ -1053,9 +1048,13 @@
   transform: translateY(0.08rem) rotate(225deg);
 }
 
-/* Comportamento exclusivo do celular */
-@media (max-width: 47.99rem) {
+/* O botão não existe no desktop. Medido, recortar a descrição lá economizava
+   45px e o botão custava 44px, então o topo parado não encolhia e a pessoa
+   ainda precisava de um clique para ler o texto inteiro. No celular o recorte
+   compensa, porque a descrição ocupa bem mais linhas. */
+.dialogo-ficha .ficha__expandir { display: none; }
 
+@media (max-width: 47.99rem) {
   /* Mostra somente três linhas inicialmente */
   .ficha__descricao:not(.ficha__descricao--expandida) {
     display: -webkit-box;
@@ -1076,15 +1075,15 @@
   }
 
   /* Botão Mostrar mais / Mostrar menos */
-  .dialogo-ficha .ficha__expandir{
+  .dialogo-ficha .ficha__expandir {
     display: inline-flex;
     align-items: center;
-  justify-content: flex-start;
+    justify-content: flex-start;
     gap: var(--esp-2);
     text-align: left;
     width: fit-content;
     min-height: var(--alvo-toque);
-    padding: 0 var(--esp-2);
+    padding: 0;
     background: transparent;
     border: 0;
     color: var(--cor-acento);
@@ -1493,9 +1492,28 @@
 }
 
 @media (max-width: 47.99rem) {
-  .classificacao { gap: var(--esp-3); }
-  .bloco-ficha { padding: var(--esp-3); }
-  .bloco-ficha__topo { margin-bottom: var(--esp-2); }
+  /* A descrição vai à esquerda no celular. Justificada numa coluna de 340px
+     ela abria vão entre as palavras e hifenizava sem necessidade. */
+  .ficha__descricao {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  /* O título, a descrição e o "Mostrar mais" descem para a área que rola. */
+  .ficha__abertura {
+    display: grid;
+    gap: var(--esp-1);
+    margin-bottom: var(--esp-2);
+  }
+
+  /* Os recuos e vãos do celular cedem mais um degrau. O que sai é respiro
+     entre título, conteúdo e expansor, nunca corpo de texto nem alvo de
+     toque. */
+  .classificacao { gap: var(--esp-2); }
+  .bloco-ficha { padding: var(--esp-2) var(--esp-3); }
+  .bloco-ficha__topo { margin-bottom: var(--esp-1); }
+  .porque { margin-top: var(--esp-1); }
+  .exemplos-ecos { gap: var(--esp-2); }
 
   /* O título da ficha cede um pouco de corpo, e só ele. A entrelinha de 1.12
      é a mesma que o desktop já usa, e num título de três linhas ela devolve
@@ -1514,10 +1532,6 @@
      toque continua inteiro, porque só o recuo de cima e de baixo cede. */
   .porque { margin-top: var(--esp-2); }
   .porque__abrir { padding: var(--esp-1) var(--esp-3); }
-
-  /* O botão do "Mostrar mais" mantém os 44px de alvo, e o que sai é o recuo
-     lateral, que não é área útil de leitura. */
-  .dialogo-ficha .ficha__expandir { padding: 0; }
 }
 
 /* A compactação é exclusiva de desktop/notebook. No celular, os tamanhos e
@@ -1665,9 +1679,10 @@
   .estudo__acessar { grid-column: 2; justify-self: start; }
 }
 /* O contêiner é o miolo real da ficha, já descontadas as margens do diálogo.
-   Abaixo de 20.875rem, o bloco interno não entrega 9.375rem para cada uma das
-   duas atividades e o vão entre elas; a leitura passa a uma coluna. */
-@container (max-width: 20.875rem) {
+   Com o ícone centrado, o rótulo dispõe da caixa inteira menos o recuo, e
+   "Compartilhamento" pede 126px. Abaixo de 18.25rem a coluna não entrega
+   isso e a leitura passa a uma coluna, em vez de partir a palavra. */
+@container (max-width: 18.25rem) {
   .atividades__cartoes { grid-template-columns: minmax(0, 1fr); }
 }
 /* Mantém a rolagem dentro da ficha e evita que ela se propague
@@ -1867,4 +1882,121 @@ html.ficha-aberta body {
   content: '↗';
   margin-left: 0.25rem;
   font-size: 0.9em;
+}
+
+/* ---------- Arranjo da ficha em duas colunas ---------- */
+/* O miolo do diálogo declara container-type, então quem decide o arranjo é a
+   largura do próprio modal, não a da janela. O diálogo muda de largura entre
+   desktop, tablet e celular, e uma media query de viewport erraria o alvo.
+
+   A partir de 36rem de miolo cabem duas colunas de uns 280px, que é o mínimo
+   para a classificação e os exemplos lerem lado a lado. O corte pega o tablet
+   em retrato, de 768px, onde a 40rem a barra de rolagem do miolo derrubava o
+   miolo para 625px e o arranjo caía para uma coluna. */
+@container (min-width: 36rem) {
+  .ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-2);
+  }
+
+  /* As atividades e os estudos atravessam as duas colunas. */
+  .ficha > .bloco-ficha--atividades,
+  .ficha > .bloco-ficha--expansivel {
+    grid-column: 1 / -1;
+  }
+
+  /* Nível e dimensão empilham dentro da coluna, em vez de dividi-la de novo.
+     Subdividir uma coluna de 320px deixava cada valor com 150px. */
+  .bloco-ficha--classificacao .classificacao {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-2);
+  }
+
+  /* As seis atividades em três colunas e duas linhas. */
+  .atividades__cartoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Cartão em linha ---------- */
+/* Empilhado, o ícone acima do rótulo desperdiça altura e ainda quebra o nome
+   em duas linhas. Em linha, o ícone vai na frente, o rótulo ao lado e a seta
+   no fim, e o cartão cai de 75px para a altura de alvo de toque.
+
+   Os três tipos de ECOS usam esse formato em qualquer largura, porque eles
+   empilham tanto na coluna da direita do desktop quanto no celular. */
+.bloco-ficha--exemplos .exemplos-ecos__categorias {
+  grid-template-columns: minmax(0, 1fr);
+}
+.exemplos-ecos__categoria--linha,
+.bloco-ficha--exemplos .exemplos-ecos__categoria {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: var(--esp-2);
+  padding-inline: var(--esp-3);
+  padding-right: var(--esp-5);
+  text-align: left;
+}
+.exemplos-ecos__categoria--linha .exemplos-ecos__seta,
+.bloco-ficha--exemplos .exemplos-ecos__seta {
+  top: 50%;
+  right: var(--esp-3);
+  margin-top: -0.2rem;
+}
+
+/* No celular as atividades ficam com o ícone centrado acima do rótulo. Em
+   linha o rótulo dividia a largura com o ícone e sobravam 109px, menos que os
+   126px de "Compartilhamento", então ele hifenizava. Centrado, o rótulo usa a
+   caixa inteira e cabe numa linha só. */
+@container (max-width: 35.99rem) {
+  .atividades__cartoes .exemplos-ecos__categoria > span:not(.apenas-leitor):not(.exemplos-ecos__seta) {
+    hyphens: manual;
+  }
+}
+
+/* ---------- Bloco recolhido ---------- */
+/* Os estudos chegam fechados. O cabeçalho do bloco é o próprio resumo, então
+   não entra um segundo controle abaixo do título. */
+.bloco-ficha--expansivel {
+  padding-block: 0;
+}
+.bloco-ficha--expansivel > .bloco-ficha__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: var(--alvo-toque);
+  margin-bottom: 0;
+  padding-block: var(--esp-2);
+  cursor: pointer;
+  list-style: none;
+}
+.bloco-ficha--expansivel > .bloco-ficha__topo::-webkit-details-marker { display: none; }
+.bloco-ficha--expansivel > .bloco-ficha__topo .bloco-ficha__textos { flex: 1 1 auto; min-width: 0; }
+.bloco-ficha--expansivel > .bloco-ficha__topo:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+  border-radius: var(--raio);
+}
+.bloco-ficha__seta {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--cor-acento);
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform var(--dur-rapida) var(--curva);
+}
+.bloco-ficha--expansivel[open] .bloco-ficha__seta {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+.bloco-ficha--expansivel[open] > .bloco-ficha__topo {
+  margin-bottom: var(--esp-2);
+}
+.bloco-ficha--expansivel > .estudos {
+  padding-bottom: var(--esp-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloco-ficha__seta { transition: none; }
 }

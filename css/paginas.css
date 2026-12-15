@@ -1329,7 +1329,13 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
   padding: 0;
   width: min(100%, var(--largura-dialogo));
   max-width: calc(100vw - var(--esp-4) * 2);
-  max-height: 86dvh;
+  /* A 86dvh o diálogo ocupava quase toda a tela e lia como página, não como
+     janela sobreposta. A 78dvh sobra moldura em cima e embaixo, e a área de
+     leitura não encolhe porque o recorte da descrição devolveu o que o topo
+     parado consumia. Os 80dvh são o ponto em que, num desktop de 900px de
+     altura, a ficha inteira cabe sem rolar, com a barra dos estudos recolhida
+     à vista, e ainda sobram 90px de moldura em cima e embaixo. */
+  max-height: 80dvh;
   /* Topo e rodapé parados, só o miolo rola. Com sticky a folha inteira rolava,
      e no celular isso tirava o botão de fechar da vista. */
   display: flex;
@@ -1358,10 +1364,14 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
      estreitas, o que economiza altura de novo. O diálogo continua descolado
      da borda. */
   .dialogo-ficha {
-    width: calc(100dvw - var(--esp-2) * 2);
+    /* No celular o diálogo tomava 98% da altura e 96% da largura, com 8px de
+       margem, e virava a própria página. A moldura voltou a aparecer dos
+       quatro lados, mais folgada em cima e embaixo, onde a página ao fundo
+       precisa ser vista. */
+    width: calc(100dvw - var(--esp-3) * 2);
     max-width: none;
-    max-height: calc(100dvh - var(--esp-2) * 2);
-    margin-inline: var(--esp-2);
+    max-height: calc(100dvh - var(--esp-4) * 2);
+    margin-inline: var(--esp-3);
   }
 
 }
@@ -1507,7 +1517,10 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
 /* Em telas amplas, a ficha aproveita melhor a altura disponível. */
 @media (min-width: 48rem) {
   .dialogo-ficha {
-    width: min(47.5rem, calc(100vw - 3rem));
+    /* O vão lateral cresceu de 3rem para 6rem. Em tablet o diálogo tomava 93%
+       da largura, com 30px de cada lado, e a página ao fundo quase não
+       aparecia. */
+    width: min(var(--largura-dialogo), calc(100vw - var(--esp-7) * 2));
     max-width: none;
   }
 
@@ -1532,13 +1545,16 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
    acrescenta especificidade, então antes delas estas regras perdiam por ordem
    de arquivo. */
 @media (max-width: 47.99rem) {
+  /* O topo parado é metade do que a pessoa vê antes de rolar, então o recuo
+     de baixo e o vão entre título, descrição e expansor cedem. O alvo de
+     toque do fechar e do "Mostrar mais" fica nos 44px. */
   .dialogo-ficha__topo {
-    padding: var(--esp-3);
-    gap: var(--esp-1);
+    padding: var(--esp-3) var(--esp-3) var(--esp-2);
+    gap: 0;
   }
 
   .dialogo-ficha__corpo {
-    padding: var(--esp-3) var(--esp-3) var(--esp-4);
+    padding: var(--esp-2) var(--esp-3) var(--esp-3);
   }
 
   /* Os botões continuam com os 44px de alvo. O que sai é o vão em volta. */
