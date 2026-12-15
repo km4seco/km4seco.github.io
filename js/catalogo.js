@@ -2,10 +2,10 @@
  * Liga os módulos anteriores na página do catálogo.
  */
 
-import { carregar, conhecimentoCompleto } from './dados.js?v=20261201-1';
-import * as filtros from './filtros.js?v=20261201-1';
-import * as lista from './lista.js?v=20261201-1';
-import * as ficha from './ficha.js?v=20261201-1';
+import { carregar, conhecimentoCompleto } from './dados.js?v=20261215-1';
+import * as filtros from './filtros.js?v=20261215-1';
+import * as lista from './lista.js?v=20261215-1';
+import * as ficha from './ficha.js?v=20261215-1';
 
 const el = (seletor) => document.querySelector(seletor);
 
@@ -120,9 +120,12 @@ if (icone) botao.append(icone);
 botao.append(texto);
 
   botao.addEventListener('click', () => {
-    estado[chave] = estado[chave].includes(opcao.valor)
-      ? estado[chave].filter((v) => v !== opcao.valor)
-      : [...estado[chave], opcao.valor];
+    /* Uma opção por faceta. A lista acumulava, então trocar de opção dentro da
+       mesma faceta pedia dois cliques, um para desmarcar a anterior e outro
+       para marcar a nova, e entre os dois o catálogo mostrava a soma das duas.
+       Clicar na opção já marcada continua desmarcando, e a combinação entre
+       natureza, nível e dimensão segue como era. */
+    estado[chave] = estado[chave].includes(opcao.valor) ? [] : [opcao.valor];
     atualizar();
   });
   return botao;
@@ -229,6 +232,44 @@ function animarTroca(corpo, direcao) {
   );
 }
 
+/* No celular só o identificador, o selo e o fechar ficam parados no topo. O
+   título, a descrição e o "Mostrar mais" descem para a área que rola, porque
+   juntos ocupavam 184px dos 228px do topo parado e comiam a leitura.
+
+   A troca é de nó, não de CSS, porque rolar junto exige estar dentro do
+   contêiner que rola. No desktop e no tablet o DOM continua exatamente o que
+   era, então o arranjo aprovado não corre risco. */
+const CELULAR = window.matchMedia('(max-width: 47.99rem)');
+
+/* Devolve os três ao topo. Precisa rodar antes de o miolo ser repovoado,
+   senão o replaceChildren leva junto os nós que desceram e a ficha seguinte
+   abre sem título nem descrição. */
+function devolverCabecalho() {
+  const topo = el('.dialogo-ficha__topo');
+  const nome = el('#dialogo-ficha-nome');
+  const descricao = el('#dialogo-ficha-descricao');
+  const expandir = el('#dialogo-ficha-expandir');
+  if (!topo || !nome || !descricao || !expandir) return;
+  topo.append(nome, descricao, expandir);
+  document.querySelector('.ficha__abertura')?.remove();
+}
+
+function acomodarCabecalho() {
+  devolverCabecalho();
+  if (!CELULAR.matches) return;
+
+  const corpo = el('#dialogo-ficha-corpo');
+  const nome = el('#dialogo-ficha-nome');
+  const descricao = el('#dialogo-ficha-descricao');
+  const expandir = el('#dialogo-ficha-expandir');
+  if (!corpo || !nome || !descricao || !expandir) return;
+
+  const caixa = document.createElement('div');
+  caixa.className = 'ficha__abertura';
+  caixa.append(nome, descricao, expandir);
+  corpo.prepend(caixa);
+}
+
 function mostrarFicha(dialogo) {
   dialogo.classList.add('dialogo-ficha--entrando');
 
@@ -251,7 +292,9 @@ function abrirFicha(id, direcao = 0) {
 
   const dialogo = el('#dialogo-ficha');
   const corpo = el('#dialogo-ficha-corpo');
+  devolverCabecalho();
   corpo.replaceChildren(ficha.renderizar(dados, completo));
+  acomodarCabecalho();
   animarTroca(corpo, direcao);
   el('#dialogo-ficha-id').textContent = completo.id;
 
@@ -438,6 +481,9 @@ dialogo.addEventListener('close', () => {
   dialogo.addEventListener('click', (evento) => {
     if (evento.target === dialogo) dialogo.close();
   });
+  /* Girar o aparelho ou redimensionar a janela com a ficha aberta reacomoda o
+     cabeçalho, senão ele fica no lado errado até a próxima abertura. */
+  CELULAR.addEventListener('change', () => { if (dialogo.open) acomodarCabecalho(); });
 }
 
 /**

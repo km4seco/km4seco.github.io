@@ -5,7 +5,7 @@
  * não se repetem aqui. As relações e os estudos aparecem em seções próprias.
  */
 
-import { referenciaCurta } from './dados.js?v=20261201-1';
+import { referenciaCurta } from './dados.js?v=20261215-1';
 
 function criar(tag, className, texto) {
   const el = document.createElement(tag);
@@ -273,6 +273,24 @@ function secao(dados, titulo, chaveDaAjuda, linhaDeApoio, controleAjuda) {
   return bloco;
 }
 
+/**
+ * A mesma seção, mas recolhida. O cabeçalho do bloco vira o resumo que abre,
+ * então não entra um segundo controle abaixo do título. O botão de ajuda mora
+ * dentro do resumo, e o clique nele não alterna o bloco.
+ */
+function secaoExpansivel(dados, titulo, chaveDaAjuda) {
+  const bloco = criar('details', 'bloco-ficha bloco-ficha--expansivel');
+  const topo = criar('summary', 'bloco-ficha__topo');
+  const textos = criar('div', 'bloco-ficha__textos');
+  textos.append(criar('h3', 'bloco-ficha__titulo', titulo));
+  topo.append(textos, ajuda(dados, chaveDaAjuda), criar('span', 'bloco-ficha__seta'));
+  topo.addEventListener('click', (evento) => {
+    if (evento.target instanceof Element && evento.target.closest('.ajuda')) evento.preventDefault();
+  });
+  bloco.append(topo);
+  return bloco;
+}
+
 /* A natureza saiu daqui. Ela já aparece no selo do topo da ficha, ao lado do
    identificador, e repeti-la na classificação dizia duas vezes a mesma coisa
    na mesma tela. Ficam o nível e a dimensão, que o topo não mostra. */
@@ -320,6 +338,7 @@ function justificativaComDestaque(dados, conhecimento, texto) {
 
 function classificacao(dados, conhecimento) {
   const bloco = secao(dados, 'Classificação do conhecimento', 'classificacao');
+  bloco.classList.add('bloco-ficha--classificacao');
 
   const grade = criar('dl', 'classificacao');
   CLASSIFICACAO.forEach((chave) => {
@@ -561,6 +580,7 @@ function cartaoDeAtividade(dados, conhecimento, nomeAtividade, atividade, painel
  */
 function atividadesAssociadas(dados, conhecimento) {
   const bloco = secao(dados, 'Atividades associadas à gerência do conhecimento', 'atividades');
+  bloco.classList.add('bloco-ficha--atividades');
   const raiz = criar('div', 'exemplos-ecos atividades');
   const painel = criar('div', 'exemplos-ecos__painel atividades__painel');
   painel.id = `atividades-${conhecimento.id}`;
@@ -633,8 +653,10 @@ function estudos(conhecimento) {
   return bloco;
 }
 
+/* Os estudos fecham a ficha recolhidos. São o bloco mais alto, e deixá-los
+   abertos obrigava a rolar para ver qualquer coisa abaixo da classificação. */
 function estudosPrimariosAssociados(dados, conhecimento) {
-  const bloco = secao(dados, 'Estudos primários associados', 'estudos');
+  const bloco = secaoExpansivel(dados, 'Estudos primários associados', 'estudos');
   bloco.append(estudos(conhecimento));
   return bloco;
 }
