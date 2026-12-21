@@ -78,6 +78,8 @@ const ROTULOS_REFERENCIAS = {
   campbell2010: 'Campbell e Ahmed (2010)',
   cartaxo2018: 'Cartaxo et al. (2018)',
   cartaxo2020: 'Cartaxo et al. (2020)',
+  chazette2022: 'Chazette et al. (2022)',
+  cysneiros2003: 'Cysneiros, Yu e Leite (2003)',
   davenport1998: 'Davenport e Prusak (1998)',
   heisig2009: 'Heisig (2009)',
   johnson2020: 'Johnson et al. (2020)',
