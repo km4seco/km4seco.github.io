@@ -597,6 +597,10 @@ nativamente pelo navegador com `type="module"`.
 - O rótulo curto de cada referência mora em `js/dados.js`, porque a forma abreviada não sai da
   citação sozinha, "Nonaka e Takeuchi" e "Johnson et al." dependem de quantos autores a obra tem.
   É um lugar só, para a Estrutura e a ficha citarem igual
+- O rótulo é também o nome acessível dos links de fonte, então uma obra citada não pode ficar sem
+  ele, senão o leitor de tela soletra a chave crua. Quando o rótulo entra para uma obra que alguma
+  página já escreve à mão, ele copia a forma que está na tela, para a mesma obra não ganhar dois
+  nomes. Foi o caso do `chazette2022` e do `cysneiros2003`, que o Sobre já escrevia por extenso
 - O rótulo do `davenport1998` é "Davenport e Prusak (1998)", mas o verbete em `referencias.json`
   traz só "DAVENPORT, T.". Os dois se contradizem e quem está incompleto é o verbete, que precisa
   ganhar o segundo autor. Não foi mexido porque é bibliografia, não código
@@ -642,6 +646,20 @@ nativamente pelo navegador com `type="module"`.
 - Nível e dimensão dividem a linha no celular, em vez de empilhar. Abaixo de uns 23rem de caixa
   voltam a empilhar sozinhos, porque os dois rótulos não cabem lado a lado
 - Alvo de toque de no mínimo 44px, rótulo em todo campo, foco visível e contraste mínimo de 4.5 para 1
+- Link que se repete com o mesmo texto ganha nome acessível próprio, num trecho `apenas-leitor`
+  dentro dele. Na tela nada muda. É o caso das citações da Estrutura, onde quatro cartões seguidos
+  citam Alavi e Leidner (2001), e dos dezesseis "Consulte a fonte" da página de referências, que
+  apontam cada um para um lugar. No verbete o contexto resolve, mas a lista de links de um leitor
+  de tela não carrega esse contexto junto. A repetição à vista é de propósito e não se desfaz,
+  porque fora da ordem de leitura cada cartão e cada verbete têm que se sustentar sozinhos
+- Link que abre PDF diz isso em `apenas-leitor`, porque quem usa leitor de tela não tem como saber
+  o formato do destino e a citação à vista não pode ganhar marcação sem destoar das outras. São
+  três no site, dois montados pelo `js/referencias.js` e um escrito no `sobre.html`
+- Texto que não é link dentro de uma linha de citação, como o ponto e vírgula entre duas, usa a
+  cor da citação e não o tom apagado do parágrafo. Sobre o verde do cartão de conceito o tom
+  apagado dava 4,28 para 1, abaixo do mínimo, e era o único texto fraco da linha. Por isso só os
+  itens seguidos de ponto e vírgula apareciam na auditoria, e o último de cada lista, que não leva
+  separador, escapava
 - A marca, o botão de menu e o interruptor de tema estavam em 28px e 42px no celular, os dois
   últimos em medida literal em vez de token. Passaram a `--alvo-toque`, e a altura do cabeçalho
   não mudou, porque ele já era mais alto que isso
