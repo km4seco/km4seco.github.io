@@ -568,7 +568,15 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
   font-style: italic;
   line-height: 1.5;
 }
-.estrutura__fonte-item { white-space: nowrap; }
+/* O ponto e vírgula entre as citações é nó de texto solto dentro do item, e
+   herdava o tom apagado do parágrafo. Sobre o verde do cartão de conceito isso
+   dava 4,28 para 1, abaixo do mínimo, enquanto a citação ao lado, que é link,
+   passava folgado. O separador é pontuação da própria citação, então recebe a
+   cor dela e deixa de ser o único texto fraco da linha. */
+.estrutura__fonte-item {
+  white-space: nowrap;
+  color: var(--cor-acento);
+}
 /* O "Adaptação de" vem antes da citação, no mesmo tom apagado, para avisar que
    os nomes exibidos não saem do artigo ao pé da letra. */
 .estrutura__fonte-prefixo { color: var(--cor-texto-fraco); }

@@ -1,4 +1,4 @@
-import { carregar, citacaoDaReferencia, urlDaReferencia } from './dados.js?v=20261221-1';
+import { carregar, citacaoDaReferencia, urlDaReferencia } from './dados.js?v=20261221-2';
 const el = (seletor) => document.querySelector(seletor);
 async function iniciar() {
   let dados;
