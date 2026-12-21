@@ -1,4 +1,4 @@
-import { carregar, rotuloDaReferencia, urlDaReferencia } from './dados.js?v=20261221-2';
+import { carregar, rotuloDaReferencia, urlDaReferencia } from './dados.js?v=20261221-3';
 let dadosReferencias;
 const el = (seletor) => document.querySelector(seletor);
 

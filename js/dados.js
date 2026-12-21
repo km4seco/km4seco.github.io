@@ -7,7 +7,7 @@
    Cada arquivo tinha a sua, elas desencontravam a cada mudança e o navegador
    servia metade nova e metade velha. O ferramentas/versionar.py troca esta
    linha e todas as outras de uma vez. */
-const VERSAO = '20261221-2';
+const VERSAO = '20261221-3';
 
 const ARQUIVOS = Object.fromEntries(
   ['meta', 'conhecimentos', 'estudos', 'classificacoes', 'referencias'].map(
@@ -78,6 +78,8 @@ const ROTULOS_REFERENCIAS = {
   campbell2010: 'Campbell e Ahmed (2010)',
   cartaxo2018: 'Cartaxo et al. (2018)',
   cartaxo2020: 'Cartaxo et al. (2020)',
+  chazette2022: 'Chazette, Brunotte e Speith (2022)',
+  cysneiros2003: 'Cysneiros, Yu e Leite (2003)',
   davenport1998: 'Davenport e Prusak (1998)',
   heisig2009: 'Heisig (2009)',
   johnson2020: 'Johnson et al. (2020)',

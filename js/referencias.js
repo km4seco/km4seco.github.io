@@ -1,4 +1,4 @@
-import { carregar, citacaoDaReferencia, urlDaReferencia } from './dados.js?v=20261221-2';
+import { carregar, citacaoDaReferencia, rotuloDaReferencia, urlDaReferencia } from './dados.js?v=20261221-3';
 const el = (seletor) => document.querySelector(seletor);
 async function iniciar() {
   let dados;
@@ -101,6 +101,25 @@ campoBusca.addEventListener('input', () => {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Consulte a fonte';
+
+      /* Os dezesseis links da lista se chamam todos "Consulte a fonte" e cada um
+         vai para um lugar diferente. Na tela o verbete ao lado diz de qual
+         referência é, mas a lista de links de um leitor de tela não carrega esse
+         contexto junto, e quem navega por ela ouve o mesmo nome dezesseis vezes.
+         O trecho invisível dá nome próprio a cada um sem mudar o que se lê. */
+      const nome = document.createElement('span');
+      nome.className = 'apenas-leitor';
+      nome.textContent = `, ${rotuloDaReferencia(chave)}`;
+      link.append(nome);
+
+      /* Quem usa leitor de tela não tem como saber que o destino é um PDF. */
+      if (/\.pdf(\?|#|$)/i.test(url)) {
+        const formato = document.createElement('span');
+        formato.className = 'apenas-leitor';
+        formato.textContent = ' (documento PDF)';
+        link.append(formato);
+      }
+
       item.append(' ', link);
     }
 
