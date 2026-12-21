@@ -147,18 +147,20 @@ nativamente pelo navegador com `type="module"`.
 ## Convenções de interface
 
 - Mobile primeiro. A grade de cards é uma coluna no celular, duas a partir de 48rem e três a partir de 76rem
-- A prosa é justificada, como num texto acadêmico. A lista de seletores mora num lugar só, no fim
-  de `css/base.css`, porque é decisão tipográfica do site inteiro e não de um componente. Junto
-  dela vai `hyphens: auto`, que depende do `lang="pt-BR"` do `html`. Justificar sem hifenizar abre
-  rio de espaço entre as palavras, e o português tem palavra longa
-- Abaixo de 36rem a prosa volta a ser alinhada à esquerda, com `hyphens: manual`. Em coluna
-  estreita o espaço entre as palavras cresce até virar buraco. É o corte que a ficha já usava para
-  `.exemplos-ecos__texto` e `.gerencia__valor`, agora valendo para todas
-- A exceção de celular da ficha mora em `componentes.css`, não em `base.css`, porque
-  `componentes.css` carrega depois e venceria a regra do `base.css` por ordem, já que media query
-  não acrescenta especificidade
-- Não se justifica a intro centralizada de cada seção, que não é prosa corrida; a lista de
-  referências, que a ABNT NBR 6023 manda alinhar à esquerda; nem as células estreitas das tabelas
+- A prosa vai alinhada à esquerda, em todas as larguras, com `hyphens: manual`. A lista de
+  seletores mora num lugar só, no fim de `css/base.css`, porque é decisão tipográfica do site
+  inteiro e não de um componente
+- A prosa já foi justificada e hifenizada. Saiu por decisão da autora, numa rodada de
+  acessibilidade. Justificar abria vão entre as palavras, e fechar esses vãos exigia hifenização
+  automática, que parte a palavra e às vezes erra a sílaba. Medido depois da troca, o maior vão
+  entre palavras é 3,6px a 320px e 3,8px no desktop, que é o espaço normal da fonte, contra os até
+  99px de antes
+- Com isso saiu também o corte de 36rem, que servia só para escolher entre justificar e
+  hifenizar conforme a largura. A regra é uma só, do celular ao desktop, e não há mais exceção de
+  componente nem de aba. Está no histórico se a decisão voltar
+- Ficam fora da lista de prosa a intro centralizada de cada seção, que não é prosa corrida e
+  segue centralizada; a lista de referências, que a ABNT NBR 6023 manda alinhar à esquerda; e as
+  células estreitas das tabelas
 - O card mostra o identificador no topo e o selo da natureza epistemológica à direita. Abaixo, o
   nome em título, uma prévia visual de até três linhas da descrição e um link "Ver ficha completa"
   no pé. A ficha preserva a descrição completa. A dimensão não aparece no card, só na ficha
@@ -390,24 +392,14 @@ nativamente pelo navegador com `type="module"`.
 - A natureza epistemológica não se repete na Classificação. Ela é a Identificação inteira, e
   retomá-la aqui era
   a redundância que a reestruturação desfez
-- A prosa dos cartões da Estrutura é justificada nas cinco abas, com `hyphens: none` em vez do
-  `auto` da regra global. A decisão é a mesma do site, a receita é que difere, porque em coluna de
-  meia tela a hifenização partia palavra no meio. Os quatro seletores saíram da lista do
-  `base.css` e têm regra própria em `paginas.css`, num lugar só
+- A prosa dos cartões da Estrutura vai à esquerda nas cinco abas, como o resto do site. Os quatro
+  seletores continuam fora da lista do `base.css`, com regra própria em `paginas.css`, num lugar
+  só, porque a regra também fixa `word-break` e `overflow-wrap`
 - `word-break` e `overflow-wrap` ficam no valor padrão, escritos na regra de propósito. Nenhum
   texto do catálogo tem palavra longa o bastante para transbordar, e `break-word` reintroduziria a
   quebra no meio da palavra
-- A justificação dos cartões vale em todas as larguras, inclusive no celular. É a exceção ao corte
-  de 36rem que o resto da prosa do site usa, por decisão da autora, pela consistência da camada
-- Abaixo de 36rem, e só ali, a hifenização automática volta. Sem ela a justificação em coluna de
-  220px abria vão de até 99px entre as palavras. Com ela o maior vão caiu para 37px a 320px e para
-  23px a 390px, na mesma faixa do desktop. Quem decide onde a palavra parte é o navegador, pelas
-  regras do português, porque as cinco páginas declaram `lang="pt-BR"`
-- O dicionário do navegador acerta quase sempre, "manu-tenção", "arquite-tura", "desen-volvido",
-  mas não é infalível. O "relaci-onado" que aparece a 320px parte dentro da sílaba. É o preço de
-  hifenizar automaticamente, e não há como corrigir caso a caso sem escrever `&shy;` no conteúdo,
-  o que poria marcação dentro de `dados/`
-- Título, nome de categoria, número e citação não são justificados. Não são prosa corrida
+- O alinhamento dos cartões vale em todas as larguras, sem media query própria
+- Título, nome de categoria, número e citação mantêm o alinhamento próprio. Não são prosa corrida
 - Nível cita `johnson2020` e `kauschinger2021`, dimensão cita `santos2011` e os exemplos citam
   `manikas2016`. O cartão verde não cita nada, porque a decisão de classificar por nível e
   dimensão é deste trabalho e não de um esquema alheio
@@ -419,13 +411,6 @@ nativamente pelo navegador com `type="module"`.
   painel único com os oito, que fecha com a citação
 - O cartão verde chama-se "Atividades associadas à gerência do conhecimento", o mesmo nome do bloco da ficha
   migrada e da ajuda dele. O C01 já usa os três, e o par fecha quando as vinte forem revistas
-- A aba 4 é a exceção à justificação no celular. Abaixo de 36rem a introdução do cartão verde e as
-  oito descrições vão alinhadas à esquerda, com `hyphens: manual`. São frases curtas, de duas ou
-  três linhas numa coluna de celular, e ali a justificação abria vão de até 23px entre as palavras
-  sem ter linha suficiente para a hifenização compensar. Alinhadas à esquerda o maior vão caiu
-  para 3,5px, que é o espaço normal de palavra
-- A exceção é presa à `.estrutura__grade--gerencia`, dentro da media query que já existia, e as
-  outras quatro abas continuam justificadas e hifenizadas no celular. Nenhuma regra global mudou
 - Os cartões de Importância de gerenciar esse conhecimento e de Atores envolvidos saíram da aba,
   com os `componentes` do `meta.json`, a grade de duas colunas da Gerência, o `rodape` do
   `cartaoDeEstrutura`, que existia só para o "Estudos primários associados" dos dois, e os ícones
@@ -519,12 +504,9 @@ nativamente pelo navegador com `type="module"`.
 - O conteúdo é longo e a aba fica alta. É troca aceita de propósito, porque encurtar o texto para
   baixar a altura tiraria o que torna os conceitos compreensíveis para quem nunca viu gerência de
   conhecimento em ECOS
-- O parágrafo do cartão verde e a explicação de cada categoria são justificados, como o resto da
-  prosa do site, e entram na lista de seletores do `base.css`. O cartão verde já esteve de fora,
-  alinhado à esquerda como a nota da aba 2, mas é prosa corrida e não nota curta. A caixa de texto tem uns 280px no
-  desktop, e numa coluna dessa largura quem segura a justificação é a hifenização, então o
-  `hyphens: auto` não é opcional ali. Abaixo de 36rem as duas voltam para a esquerda, como todas
-  as outras
+- O parágrafo do cartão verde e a explicação de cada categoria vão à esquerda, como o resto da
+  prosa do site. O cartão verde já esteve alinhado à esquerda como a nota da aba 2, depois foi
+  justificado por ser prosa corrida, e voltou à esquerda com todas as outras
 - Nada de carrossel, aba, acordeão, modal, texto escondido com expandir nem rolagem dentro do
   cartão. Toda explicação fica visível sem interação
 - `classificacoes.json` guarda dois textos por categoria. `explicacao` é a do cartão da

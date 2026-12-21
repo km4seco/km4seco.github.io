@@ -1020,8 +1020,8 @@
   font-size: var(--tam-sm);
   color: var(--cor-texto-suave);
   max-width: 100%;
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 
 /* ---------- Descrição expansível ---------- */
@@ -1314,8 +1314,8 @@
    justificação abria vão entre as palavras. */
 /* Descrições das atividades de gerência do conhecimento */
 .atividades__painel .atividades__descricao {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 /* O rodapé de procedência fecha a atividade. Separador fino, ícone, rótulo e
    os identificadores na mesma linha, quebrando sozinhos quando a largura
@@ -1355,8 +1355,8 @@
   color: var(--cor-texto-suave);
   font-size: var(--tam-sm);
   line-height: 1.6;
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 .exemplos-ecos__lista {
   display: grid;
@@ -1381,17 +1381,6 @@
 .exemplos-ecos__referencia:hover { color: var(--cor-acento-forte); text-decoration: underline; }
 .exemplos-ecos__referencia .estudo__icone-link { width: 0.82rem; height: 0.82rem; }
 @media (max-width: 35.99rem) {
-  .exemplos-ecos__texto {
-    text-align: justify;
-    text-align-last: left;
-    hyphens: auto;
-  }
-
-.ficha__descricao {
-  text-align: justify;
-  hyphens: auto;
-}
-
   .exemplos-ecos__categorias,
   .acoes-gerencia__cartoes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1454,8 +1443,8 @@
   margin: 0 0 var(--esp-1);
   font-size: var(--tam-sm);
   line-height: 1.6;
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 .gerencia__valor:last-child { margin-bottom: 0; }
 /* Os cartões não encostam no rótulo, mas também não abrem um vão que os
@@ -1486,19 +1475,10 @@
 @media (max-width: 35.99rem) {
   .gerencia__valor {
     margin-bottom: var(--esp-1);
-    text-align: left;
-    hyphens: manual;
   }
 }
 
 @media (max-width: 47.99rem) {
-  /* A descrição vai à esquerda no celular. Justificada numa coluna de 340px
-     ela abria vão entre as palavras e hifenizava sem necessidade. */
-  .ficha__descricao {
-    text-align: left;
-    hyphens: manual;
-  }
-
   /* O título, a descrição e o "Mostrar mais" descem para a área que rola. */
   .ficha__abertura {
     display: grid;
@@ -1616,9 +1596,8 @@
   line-height: 1.6;
 
   /* Alinhamento do texto */
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 @media (prefers-reduced-motion: reduce) {
   .porque__seta { transition: none; }
