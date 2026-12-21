@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versao" content="20261215-1">
+<meta name="versao" content="20261221-1">
 <title>Catálogo de Conhecimento em ECOS</title>
 <meta name="description" content="KM4SECO, catálogo de conhecimento em Ecossistemas de Software (ECOS) construído a partir de uma revisão rápida da literatura, com busca, filtros e estudos primários que sustentam os conhecimentos.">
 <script>
@@ -15,10 +15,10 @@
   } catch (erro) {}
 </script>
 <link rel="preload" href="assets/fonts/ibm-plex-sans/IBMPlexSans-VariableFont_wdth,wght.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=20261215-1">
-<link rel="stylesheet" href="css/base.css?v=20261215-1">
-<link rel="stylesheet" href="css/componentes.css?v=20261215-1">
-<link rel="stylesheet" href="css/paginas.css?v=20261215-1">
+<link rel="stylesheet" href="css/tokens.css?v=20261221-1">
+<link rel="stylesheet" href="css/base.css?v=20261221-1">
+<link rel="stylesheet" href="css/componentes.css?v=20261221-1">
+<link rel="stylesheet" href="css/paginas.css?v=20261221-1">
 <link rel="icon" type="image/png" href="imagens/favicon-km4seco.png?v=1">
 </head>
 <body>
@@ -68,8 +68,8 @@
           </div>
         </div>
         <aside class="abertura__painel" aria-label="Síntese visual do catálogo">
-          <img class="abertura__ilustracao abertura__ilustracao--escuro" src="imagens/catalogo-camadas-escuro.png" width="1200" height="900" alt="Ilustração de um catálogo de conhecimentos organizado em cartões conectados, representando classificação, organização e evidências.">
-          <img class="abertura__ilustracao abertura__ilustracao--claro" src="imagens/catalogo-camadas-claro.png" width="1200" height="900" alt="Ilustração de um catálogo de conhecimentos organizado em cartões conectados, representando classificação, organização e evidências.">
+          <img class="abertura__ilustracao abertura__ilustracao--escuro" src="imagens/catalogo-camadas-escuro.png" width="1200" height="900" alt="Ilustração do catálogo em cartões conectados, com classificação e evidências.">
+          <img class="abertura__ilustracao abertura__ilustracao--claro" src="imagens/catalogo-camadas-claro.png" width="1200" height="900" alt="Ilustração do catálogo em cartões conectados, com classificação e evidências.">
         </aside>
       </div>
     </div>
@@ -86,8 +86,8 @@
       </p>
     </header>
     <figure class="estrutura__mapa" id="mapa-conceitual">
-      <img class="estrutura__mapa-imagem estrutura__mapa-imagem--escuro" src="imagens/mapa-conceitual-escuro.png" alt="Mapa conceitual que apresenta o conhecimento em ECOS, sua classificação, sua gerência e sua base de evidências científicas.">
-      <img class="estrutura__mapa-imagem estrutura__mapa-imagem--claro" src="imagens/mapa-conceitual-claro.png" alt="Mapa conceitual que apresenta o conhecimento em ECOS, sua classificação, sua gerência e sua base de evidências científicas.">
+      <img class="estrutura__mapa-imagem estrutura__mapa-imagem--escuro" src="imagens/mapa-conceitual-escuro.png" alt="Mapa conceitual do conhecimento em ECOS, sua classificação, gerência e base de evidências.">
+      <img class="estrutura__mapa-imagem estrutura__mapa-imagem--claro" src="imagens/mapa-conceitual-claro.png" alt="Mapa conceitual do conhecimento em ECOS, sua classificação, gerência e base de evidências.">
     </figure>
     <p class="estrutura__legenda">Utilize as abas abaixo para acessar o detalhamento de cada camada estrutural do mapa.</p>
     <div class="estrutura__navegacao" id="estrutura-abas" role="tablist" aria-label="Aspectos da estrutura do catálogo"></div>
@@ -142,7 +142,7 @@
   <div class="folha__corpo" id="folha-corpo"></div>
 </dialog>
 
-<dialog class="dialogo-ficha" id="dialogo-ficha" tabindex="-1">
+<dialog class="dialogo-ficha" id="dialogo-ficha" tabindex="-1" aria-labelledby="dialogo-ficha-nome">
   <div class="dialogo-ficha__topo">
     <div class="dialogo-ficha__linha">
       <p class="codigo-id" id="dialogo-ficha-id"></p>
@@ -153,7 +153,7 @@
         </svg>
       </button>
     </div>
-    <h2 class="ficha__nome" id="dialogo-ficha-nome"></h2>
+    <h2 class="ficha__nome" id="dialogo-ficha-nome">Ficha do conhecimento</h2>
     <p class="ficha__descricao" id="dialogo-ficha-descricao"></p>
     <button
   class="ficha__expandir"
@@ -176,7 +176,7 @@
 
 <dialog class="dialogo-ajuda" id="dialogo-ajuda" tabindex="-1" aria-labelledby="dialogo-ajuda-titulo" aria-describedby="dialogo-ajuda-texto">
   <div class="dialogo-ajuda__topo">
-    <h2 class="dialogo-ajuda__titulo" id="dialogo-ajuda-titulo"></h2>
+    <h2 class="dialogo-ajuda__titulo" id="dialogo-ajuda-titulo">Explicação</h2>
     <button class="fechar" id="fechar-ajuda" type="button" aria-label="Fechar explicação">
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
         <path d="M6 6 14 14M14 6 6 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -227,12 +227,12 @@
   </div>
 </footer>
 
-<script type="module" src="js/versao.js?v=20261215-1"></script>
-<script type="module" src="js/tema.js?v=20261215-1"></script>
-<script type="module" src="js/menu.js?v=20261215-1" onerror="document.documentElement.classList.remove('js')"></script>
-<script type="module" src="js/navegacao.js?v=20261215-1"></script>
-<script type="module" src="js/inicio.js?v=20261215-1"></script>
-<script type="module" src="js/catalogo.js?v=20261215-1" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/versao.js?v=20261221-1"></script>
+<script type="module" src="js/tema.js?v=20261221-1"></script>
+<script type="module" src="js/menu.js?v=20261221-1" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/navegacao.js?v=20261221-1"></script>
+<script type="module" src="js/inicio.js?v=20261221-1"></script>
+<script type="module" src="js/catalogo.js?v=20261221-1" onerror="document.documentElement.classList.remove('js')"></script>
 
 <!-- VLibras, tradutor oficial para Libras do Governo Federal. A integração
      básica da documentação da versão 7 é só esta tag; o widget se inicializa

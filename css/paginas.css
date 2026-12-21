@@ -490,10 +490,9 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
   align-items: stretch;
 }
 .estrutura__grade--evidencias > .estrutura__cartao-conceito { grid-column: 1 / -1; }
-/* A prosa dos cartões da camada estrutural é justificada, como o resto do
-   site, mas com hyphens none em vez do auto da regra global. Em coluna de meia
-   tela a hifenização partia palavra no meio, e a justificação sem hífen abre
-   vão entre as palavras sem cortar nenhuma, que é a troca escolhida.
+/* A prosa dos cartões da camada estrutural vai à esquerda, como o resto do
+   site. A justificação saiu por decisão da autora, e a hifenização saiu junto,
+   porque existia só para fechar os vãos que a justificação abria.
 
    word-break e overflow-wrap ficam no valor padrão, escritos aqui de propósito
    para a regra dizer inteira o que vale e ninguém precisar caçar herança.
@@ -501,43 +500,18 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
    Fora daqui ficam título, nome de categoria, número e citação, que não são
    prosa corrida e mantêm o alinhamento próprio.
 
-   Vale em todas as larguras, inclusive no celular. A regra do site de voltar à
-   esquerda abaixo de 36rem não se aplica aqui, por decisão da autora. */
+   Vale em todas as larguras. Não há mais exceção de celular, nem a da aba de
+   Atividades, porque as duas existiam para escolher entre justificar e
+   hifenizar em coluna estreita, e nenhuma das duas acontece agora. */
 .estrutura__conceito-texto,
 .estrutura__bloco-intro,
 .estrutura__atributo-categoria-texto,
 .atributo-card__intro {
-  text-align: justify;
-  hyphens: none;
+  text-align: left;
+  hyphens: manual;
   word-break: normal;
   overflow-wrap: normal;
 }
-/* No celular a coluna cai para 220px e a justificação sem hífen abria vão de
-   até 99px entre as palavras. Ali, e só ali, a hifenização automática entra
-   para fechar esses buracos. Ela parte a palavra, mas pelas regras do
-   português, porque o `lang="pt-BR"` do html diz ao navegador onde pode
-   quebrar. É a troca que o resto do site faz ao contrário, voltando à
-   esquerda, e aqui se escolheu manter a justificação. */
-@media (max-width: 35.99rem) {
-  .estrutura__conceito-texto,
-  .estrutura__bloco-intro,
-  .estrutura__atributo-categoria-texto,
-  .atributo-card__intro {
-    hyphens: auto;
-  }
-  /* A aba de Atividades é a exceção, por decisão da autora. As descrições das
-     seis atividades são curtas e cabem em duas ou três linhas numa coluna de
-     celular, e ali a justificação abria vão entre as palavras sem ter linha
-     suficiente para a hifenização compensar. Alinhadas à esquerda, e sem
-     hifenizar, para o texto não partir palavra numa frase de uma linha. Vale
-     só dentro desta grade, as outras quatro abas continuam justificadas. */
-  .estrutura__grade--gerencia .estrutura__conceito-texto,
-  .estrutura__grade--gerencia .estrutura__atributo-categoria-texto {
-    text-align: left;
-    hyphens: manual;
-  }
-}
-
 /* O cartão que abre o Ponto de Partida. Título com ícone, conceito e fonte
    numa composição só, e não três elementos soltos como antes. Entra na grade,
    então acompanha sozinho a largura e o vão dos três cartões de atributo.
@@ -1447,8 +1421,8 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
 }
 
 .dialogo-ajuda__corpo > p:not(.dialogo-ajuda__fonte) {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
   overflow-wrap: break-word;
 }
 
@@ -1602,9 +1576,8 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + var(--esp-3)); }
 .sobre__cabecalho > p:last-child,
 .sobre__card > p,
 .prosa p {
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
   overflow-wrap: break-word;
 }
 

@@ -1,4 +1,4 @@
-import { carregar, rotuloDaReferencia, urlDaReferencia } from './dados.js?v=20261215-1';
+import { carregar, rotuloDaReferencia, urlDaReferencia } from './dados.js?v=20261221-1';
 let dadosReferencias;
 const el = (seletor) => document.querySelector(seletor);
 
@@ -10,7 +10,11 @@ function criar(tag, className, texto) {
 }
 
 
-function fonteConceitual(chaves, prefixo) {
+/* O `contexto` é o nome do cartão que a citação fecha. Ele entra só para leitor
+   de tela, porque na Estrutura a mesma obra se repete de cartão em cartão de
+   propósito, e sem ele a lista de links traz quatro "Alavi e Leidner (2001)"
+   indistinguíveis. O texto à vista não muda. */
+function fonteConceitual(chaves, prefixo, contexto) {
   const fonte = criar('p', 'estrutura__fonte-conceitual');
 
   if (prefixo) {
@@ -37,6 +41,16 @@ function fonteConceitual(chaves, prefixo) {
       if (url) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+      }
+
+      if (contexto) {
+        link.append(criar('span', 'apenas-leitor', `, fonte de ${contexto}`));
+      }
+
+      /* Quem usa leitor de tela não tem como saber que o destino é um PDF, e a
+         citação à vista não pode ganhar marcação sem destoar das outras. */
+      if (/\.pdf(\?|#|$)/i.test(url || '')) {
+        link.append(criar('span', 'apenas-leitor', ' (documento PDF)'));
       }
 
       item.append(link);
@@ -104,7 +118,7 @@ function cartaoDeNatureza(valor) {
     criar('h4', 'atributo-card__titulo', valor.valor),
     criar('p', 'atributo-card__intro', valor.explicacao)
   );
-  if (valor.referencia) cartao.append(fonteConceitual(valor.referencia));
+  if (valor.referencia) cartao.append(fonteConceitual(valor.referencia, undefined, valor.valor));
   return cartao;
 }
 
@@ -174,7 +188,7 @@ function cartaoDeEstrutura(conteudo, valores = [], classe = '') {
     valores.forEach((valor) => {
       const item = criar('li', 'estrutura__atributo-categoria');
       item.append(
-        criar('h5', 'estrutura__atributo-categoria-titulo', rotulo(valor.valor)),
+        criar('h4', 'estrutura__atributo-categoria-titulo', rotulo(valor.valor)),
         criar('p', 'estrutura__atributo-categoria-texto', valor.explicacao)
       );
       lista.append(item);
@@ -182,7 +196,7 @@ function cartaoDeEstrutura(conteudo, valores = [], classe = '') {
     cartao.append(lista);
   }
   if (conteudo.referencias) {
-    cartao.append(fonteConceitual(conteudo.referencias, conteudo.prefixoFonte));
+    cartao.append(fonteConceitual(conteudo.referencias, conteudo.prefixoFonte, conteudo.titulo));
   }
   return cartao;
 }
@@ -222,7 +236,9 @@ function cartaoConceito(icone, conteudo) {
     cabecalhoComIcone(icone, conteudo.titulo, 'estrutura__conceito-cabecalho'),
     criar('p', 'estrutura__conceito-texto', conteudo.texto)
   );
-  if (conteudo.referencias) cartao.append(fonteConceitual(conteudo.referencias));
+  if (conteudo.referencias) {
+    cartao.append(fonteConceitual(conteudo.referencias, undefined, conteudo.titulo));
+  }
   return cartao;
 }
 
