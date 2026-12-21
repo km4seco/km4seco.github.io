@@ -46,7 +46,7 @@ function montarCartao(conhecimento, aoAbrir) {
 
   cartao.append(
     topo,
-    criar('h4', 'cartao__nome', conhecimento.nome),
+    criar('h3', 'cartao__nome', conhecimento.nome),
     criar('p', 'cartao__descricao', conhecimento.descricao),
     abrir
   );
