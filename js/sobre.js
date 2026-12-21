@@ -1,4 +1,4 @@
-import { carregar } from './dados.js?v=20261221-1';
+import { carregar } from './dados.js?v=20261221-2';
 
 const el = (seletor) => document.querySelector(seletor);
 
