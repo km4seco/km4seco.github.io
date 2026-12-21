@@ -1,0 +1,36 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Paula Sêmelli Araújo do Amaral
+
+The research content of KM4SECO is licensed under the Creative Commons
+Attribution 4.0 International License. This covers the catalog data in
+`dados/` and `origem/`, the knowledge records, classifications, challenges,
+solutions, references, the concept map, and the descriptive text of the
+catalog pages.
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Full license text
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary
+https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution
+
+  Amaral, P. S. A. (2026). KM4SECO, Knowledge Catalog for Software
+  Ecosystems. Federal Rural University of the Amazon (UFRA).
+  https://km4seco.github.io/
+
+Not covered by this license
+
+  The source code of the application, which is licensed under the MIT
+  License. See the LICENSE file.
+
+  The Creato Display font files in `fontes/`, which are distributed under
+  their own license. See `fontes/OFL-Creato-Display.txt`.
+
+  The KM4SECO logo and the personal photographs in `imagens/`, which are
+  not licensed for reuse.

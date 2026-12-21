@@ -1,21 +1,19 @@
-
 <div align="center">
 
   <h1>KM4SECO</h1>
 
   <p>
-    <strong>Catálogo de Conhecimentos em Ecossistemas de Software</strong>
+    <strong>Knowledge Catalog for Software Ecosystems</strong>
   </p>
 
   <p>
-    Uma ferramenta web para consultar e explorar conhecimentos
-    relacionados à gerência de conhecimento em Ecossistemas
-    de Software (ECOS).
+    An open-source web tool for exploring knowledge related to
+    knowledge management in Software Ecosystems (SECO).
   </p>
 
   <p>
-    <a href="https://semellicodes.github.io/catalogo-conhecimento-ecos/">
-      Acessar o catálogo
+    <a href="https://km4seco.github.io/">
+      Open the catalog
     </a>
   </p>
 
@@ -23,203 +21,229 @@
 
 <hr>
 
-<h2>Sobre o projeto</h2>
+<h2>About the project</h2>
 
 <p>
-  O KM4SECO foi desenvolvido como parte de um Trabalho de
-  Conclusão de Curso (TCC) do Bacharelado em Sistemas de
-  Informação da Universidade Federal Rural da Amazônia (UFRA),
-  campus Capitão Poço.
+  KM4SECO was developed as part of an undergraduate thesis in
+  Information Systems at the Federal Rural University of the
+  Amazon (UFRA), Capitão Poço campus.
 </p>
 
 <p>
-  O catálogo reúne 20 conhecimentos identificados a partir
-  de uma Revisão Rápida da Literatura, composta por 18 estudos
-  primários relacionados à gerência de conhecimento em
-  Ecossistemas de Software.
+  The catalog gathers 20 knowledge items identified through a
+  Rapid Literature Review of 18 primary studies on knowledge
+  management in Software Ecosystems.
 </p>
 
 <p>
-  A proposta é organizar esses conhecimentos em uma ferramenta
-  de consulta, permitindo compreender suas características,
-  identificar evidências na literatura e explorar práticas
-  relacionadas à sua gerência.
+  Its purpose is to organize these items into a tool that makes
+  it possible to understand their characteristics, trace the
+  evidence behind them in the literature, and explore practices
+  for managing them.
 </p>
 
-<h2>Funcionalidades</h2>
+<h2>Features</h2>
 
 <ul>
-  <li>Consulta aos 20 conhecimentos identificados na pesquisa.</li>
-  <li>Busca por nome, descrição ou identificador.</li>
-  <li>Filtros por natureza epistemológica, nível e dimensão do ECOS.</li>
-  <li>Fichas detalhadas com classificações, evidências e estudos associados.</li>
-  <li>Orientações para identificação, registro, compartilhamento, organização e reutilização dos conhecimentos.</li>
-  <li>Exploração de desafios relacionados à gerência de conhecimento.</li>
-  <li>Mapa conceitual para visualização das relações entre conceitos.</li>
-  <li>Consulta aos estudos primários utilizados na pesquisa.</li>
-  <li>Interface responsiva com temas claro e escuro.</li>
+  <li>Access to the 20 knowledge items identified in the research.</li>
+  <li>Search by name, description, or identifier.</li>
+  <li>Filters by epistemological nature, ecosystem level, and SECO dimension.</li>
+  <li>Detailed records with classifications, evidence, and associated studies.</li>
+  <li>Guidance on identifying, recording, sharing, organizing, and reusing each knowledge item.</li>
+  <li>Exploration of challenges related to knowledge management.</li>
+  <li>Concept map showing the relationships between key concepts.</li>
+  <li>Access to the primary studies used in the research.</li>
+  <li>Responsive interface with light and dark themes.</li>
 </ul>
 
-<h2>Organização dos conhecimentos</h2>
+<h2>How the knowledge is organized</h2>
 
 <p>
-  Os conhecimentos são classificados conforme sua natureza
-  epistemológica, considerando três categorias:
+  Knowledge items are classified by epistemological nature into
+  three categories.
 </p>
 
 <ul>
   <li>
-    <strong>Explícitos:</strong> conhecimentos que podem ser
-    documentados, estruturados e compartilhados por meio
-    de registros e artefatos.
+    <strong>Explicit.</strong> Knowledge that can be documented,
+    structured, and shared through records and artifacts.
   </li>
   <li>
-    <strong>Tácito-cognitivos:</strong> conhecimentos relacionados
-    à experiência, percepção e compreensão dos participantes.
+    <strong>Tacit-cognitive.</strong> Knowledge tied to the
+    experience, perception, and understanding of participants.
   </li>
   <li>
-    <strong>Tácito-técnicos:</strong> conhecimentos associados
-    às habilidades práticas e à execução de atividades.
+    <strong>Tacit-technical.</strong> Knowledge associated with
+    practical skills and the execution of activities.
   </li>
 </ul>
 
 <p>
-  Além da natureza epistemológica, o catálogo considera
-  o nível e a dimensão em que cada conhecimento se manifesta
-  no ecossistema.
+  Beyond epistemological nature, the catalog also considers the
+  level and the dimension in which each knowledge item appears
+  within the ecosystem.
 </p>
 
-<h2>Interface e responsividade</h2>
+<h2>Interface and responsiveness</h2>
 
 <p>
-  A interface foi desenvolvida para permitir a navegação
-  em diferentes tamanhos de tela, com suporte aos temas
-  claro e escuro.
+  The interface was built for navigation across different screen
+  sizes, with support for light and dark themes.
 </p>
 
-<h3>Página inicial em desktop</h3>
+<h3>Home page on desktop</h3>
 
 <p align="center">
   <img src="imagens/inicio-desktop-escuro.png"
-       alt="Página inicial no tema escuro"
+       alt="Home page in dark theme"
        width="48%">
   <img src="imagens/inicio-desktop-claro.png"
-       alt="Página inicial no tema claro"
+       alt="Home page in light theme"
        width="48%">
 </p>
 
-<h3>Página inicial em celular</h3>
+<h3>Home page on mobile</h3>
 
 <p align="center">
   <img src="imagens/inicio-celular-escuro.png"
-       alt="Página inicial no celular em tema escuro"
+       alt="Home page on mobile in dark theme"
        width="45%">
   <img src="imagens/inicio-celular-claro.png"
-       alt="Página inicial no celular em tema claro"
+       alt="Home page on mobile in light theme"
        width="45%">
 </p>
 
-<h3>Catálogo em tela compacta</h3>
+<h3>Catalog on compact screens</h3>
 
 <p align="center">
   <img src="imagens/catalogo-compacto-escuro.png"
-       alt="Catálogo compacto no tema escuro"
+       alt="Compact catalog view in dark theme"
        width="45%">
   <img src="imagens/catalogo-compacto-claro.png"
-       alt="Catálogo compacto no tema claro"
+       alt="Compact catalog view in light theme"
        width="45%">
 </p>
 
-<h3>Fichas detalhadas dos conhecimentos</h3>
+<h3>Detailed knowledge records</h3>
 
 <p align="center">
   <img src="imagens/ficha-desktop-escuro.png"
-       alt="Ficha de conhecimento no tema escuro"
+       alt="Knowledge record in dark theme"
        width="48%">
   <img src="imagens/ficha-desktop-claro.png"
-       alt="Ficha de conhecimento no tema claro"
+       alt="Knowledge record in light theme"
        width="48%">
 </p>
 
-<h3>Mapa conceitual</h3>
+<h3>Concept map</h3>
 
 <p align="center">
   <img src="imagens/mapa-conceitual-escuro.png"
-       alt="Mapa conceitual no tema escuro"
+       alt="Concept map in dark theme"
        width="48%">
   <img src="imagens/mapa-conceitual-claro.png"
-       alt="Mapa conceitual no tema claro"
+       alt="Concept map in light theme"
        width="48%">
 </p>
 
-<h2>Tecnologias utilizadas</h2>
+<h2>Built with</h2>
 
 <p>
-  O KM4SECO foi desenvolvido como uma aplicação web estática,
-  utilizando:
+  KM4SECO is a static web application built with the following
+  technologies.
 </p>
 
 <ul>
-  <li><strong>HTML5:</strong> estrutura das páginas.</li>
-  <li><strong>CSS3:</strong> estilização, temas e responsividade.</li>
-  <li><strong>JavaScript:</strong> navegação, filtros, busca e interações.</li>
-  <li><strong>GitHub Pages:</strong> hospedagem da aplicação.</li>
+  <li><strong>HTML5</strong> for the page structure.</li>
+  <li><strong>CSS3</strong> for styling, themes, and responsiveness.</li>
+  <li><strong>JavaScript</strong> for navigation, filters, search, and interactions.</li>
+  <li><strong>GitHub Pages</strong> for hosting.</li>
 </ul>
 
 <p>
-  O projeto não depende de frameworks ou de um servidor
-  de aplicação para sua execução.
+  The project depends on no frameworks and needs no application
+  server to run.
 </p>
 
-<h2>Metodologia</h2>
+<h2>Methodology</h2>
 
 <p>
-  O conteúdo do catálogo foi obtido por meio de uma
-  Revisão Rápida da Literatura, conduzida para investigar
-  os conhecimentos relevantes à gerência de conhecimento
-  em Ecossistemas de Software.
+  The content of the catalog comes from a Rapid Literature Review
+  conducted to investigate the knowledge relevant to knowledge
+  management in Software Ecosystems.
 </p>
 
 <p>
-  A pesquisa considerou três questões principais:
+  The research addressed three main questions.
 </p>
 
 <ol>
-  <li>Quais tipos de conhecimento são identificados em ECOS?</li>
-  <li>Quais soluções apoiam a gerência desses conhecimentos?</li>
-  <li>Quais desafios estão relacionados à sua gerência?</li>
+  <li>Which types of knowledge are identified in SECO?</li>
+  <li>Which solutions support the management of this knowledge?</li>
+  <li>Which challenges are related to managing it?</li>
 </ol>
 
 <p>
-  Após a seleção e análise dos estudos primários, foram
-  consolidados 20 conhecimentos, utilizados como base
-  para a construção do catálogo.
+  After selecting and analyzing the primary studies, 20 knowledge
+  items were consolidated and used as the basis for building the
+  catalog.
 </p>
 
-<h2>Como executar</h2>
+<h2>Running the project</h2>
 
 <p>
-  O catálogo pode ser acessado diretamente pelo GitHub Pages:
-</p>
-
-<p>
-  <a href="https://semellicodes.github.io/catalogo-conhecimento-ecos/">
-    https://semellicodes.github.io/catalogo-conhecimento-ecos/
-  </a>
+  The catalog is available directly on GitHub Pages at
+  <a href="https://km4seco.github.io/">https://km4seco.github.io/</a>.
 </p>
 
 <p>
-  Para executar localmente, clone o repositório e abra
-  o arquivo <code>index.html</code> no navegador.
+  To run it locally, clone the repository and open
+  <code>index.html</code> in your browser.
 </p>
 
-<h2>Autoria</h2>
+<pre><code>git clone https://github.com/km4seco/km4seco.github.io.git
+cd km4seco.github.io
+open index.html
+</code></pre>
+
+<h2>License</h2>
+
+<p>
+  KM4SECO uses two licenses, one for the software and one for the
+  research content.
+</p>
+
+<ul>
+  <li>
+    <strong>Source code.</strong> MIT License. See
+    <a href="LICENSE">LICENSE</a>.
+  </li>
+  <li>
+    <strong>Research content.</strong> Creative Commons Attribution 4.0
+    International (CC BY 4.0), covering the catalog data, knowledge
+    records, classifications, challenges, solutions, references, the
+    concept map, and the descriptive text. See
+    <a href="LICENSE-CONTENT">LICENSE-CONTENT</a>.
+  </li>
+</ul>
+
+<p>
+  If you reuse the research content, please cite it as follows.
+</p>
+
+<blockquote>
+  Amaral, P. S. A. (2026). KM4SECO, Knowledge Catalog for Software
+  Ecosystems. Federal Rural University of the Amazon (UFRA).
+  <a href="https://km4seco.github.io/">https://km4seco.github.io/</a>
+</blockquote>
+
+<h2>Author</h2>
 
 <p>
   <strong>Paula Sêmelli Araújo do Amaral</strong><br>
-  Bacharelado em Sistemas de Informação<br>
-  Universidade Federal Rural da Amazônia (UFRA)<br>
-  Campus Capitão Poço
+  Information Systems<br>
+  Federal Rural University of the Amazon (UFRA)<br>
+  Capitão Poço campus
 </p>
 
 <p>
